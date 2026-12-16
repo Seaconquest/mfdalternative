@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MFD Alternative | One Helm Screen for Engines, Autopilot, Pumps &amp; Power</title>
-<meta name="description" content="MFD Alternative: a PC-based helm system that puts engine data, autopilot, bilge pumps, wipers, windlass, Victron power and navigation on one screen. Ready-to-install box or installed on your boat in San Diego.">
+<meta name="description" content="MFD Alternative replaces outdated factory engine displays with one helm screen for engines, autopilot, bilge pumps, wipers, windlass, Victron power, sonar and navigation. Ready-to-install box or installed on your boat in San Diego.">
 <link rel="canonical" href="https://mfdalternative.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#07131F">
 <meta property="og:title" content="MFD Alternative — one helm screen for the whole boat">
-<meta property="og:description" content="Engines, autopilot, pumps, power and nav on one screen. Built and proven aboard a 65-foot-class motor yacht.">
+<meta property="og:description" content="Engines, autopilot, pumps, power, sonar and nav on one screen. Built and proven aboard a 65-foot-class motor yacht.">
 <meta property="og:image" content="https://mfdalternative.com/img/helm-upgrade-kia-orana.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +17,13 @@
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Product","name":"MFD Alternative","description":"PC-based helm system for engine monitoring, autopilot control, pumps, wipers, windlass, Victron power and NMEA 2000 navigation.","brand":{"@type":"Brand","name":"MFD Alternative"},"url":"https://mfdalternative.com/"},
-{"@type":"Organization","name":"MFD Alternative","url":"https://mfdalternative.com/","telephone":"+1-619-678-2628","parentOrganization":{"@type":"LocalBusiness","name":"Coast to Coast Marine Service","url":"https://coasttocoastmarineservice.com/"}}
+{"@type":"Product","name":"MFD Alternative","description":"PC-based helm system for engine monitoring, autopilot control, pumps, wipers, windlass, Victron power, sonar target marking and NMEA 2000 navigation.","brand":{"@type":"Brand","name":"MFD Alternative"},"url":"https://mfdalternative.com/","image":"https://mfdalternative.com/img/helm-upgrade-kia-orana.jpg"},
+{"@type":"Organization","name":"MFD Alternative","url":"https://mfdalternative.com/","telephone":"+1-619-678-2628","email":"steve@ctocms.com","parentOrganization":{"@type":"LocalBusiness","name":"Coast to Coast Marine Service","url":"https://coasttocoastmarineservice.com/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does it replace my chartplotter?","acceptedAnswer":{"@type":"Answer","text":"It can sit next to it or take over many of its jobs. Most owners keep their chart software and use MFD Alternative for engines, systems and alarms."}},
+{"@type":"Question","name":"Will it work with my engines and electronics?","acceptedAnswer":{"@type":"Answer","text":"It reads standard NMEA 2000 and NMEA 0183 data. It was built around Caterpillar diesels and Yacht Devices gateways; other engines and brands are checked case by case."}},
+{"@type":"Question","name":"What if the PC goes down?","acceptedAnswer":{"@type":"Answer","text":"Your existing displays, breakers and helm controls keep working. MFD Alternative adds to your systems; it doesn't remove your factory controls."}}
+]}
 ]}
 </script>
 </head>
@@ -26,93 +33,174 @@
   <div class="wrap">
     <a class="logo" href="#top"><span class="dot"></span><span>MFD ALTERNATIVE<br><small>HELM SYSTEMS</small></span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#features">Features</a><a href="#how">How it works</a><a href="#proven">Proven aboard</a><a href="#buy">Options</a><a href="#faq">FAQ</a>
+      <a href="#why">Why</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#proven">Proven</a><a href="#buy">Options</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-pri" href="#contact">Get a quote</a>
   </div>
 </header>
 
 <main id="main">
+<!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <p class="mono">Engines · Autopilot · Pumps · Power · Nav</p>
-      <h1>One screen for the whole boat.</h1>
-      <p class="lead">MFD Alternative is a PC-based helm system that pulls your engines, autopilot, bilge pumps, wipers, windlass and batteries onto one screen — with alarms, checklists and logs your factory display never had.</p>
+      <p class="mono">Engines · Autopilot · Pumps · Power · Sonar · Nav</p>
+      <h1>One screen for the <span class="hl">whole boat.</span></h1>
+      <p class="lead">Your factory engine display was designed decades ago. MFD Alternative puts your engines, autopilot, bilge pumps, wipers, windlass, batteries and sonar on one clear helm screen — with real alarms, checklists and logs.</p>
       <div class="cta-row">
         <a class="btn btn-pri" href="#contact">Get a quote</a>
         <a class="btn btn-ghost" href="#features">See what it does</a>
       </div>
+      <ul class="trust">
+        <li>Tested underway, San Diego → San Pedro</li>
+        <li>NMEA 2000 &amp; 0183</li>
+        <li>Built in San Diego</li>
+      </ul>
     </div>
     <div class="screen" aria-label="Illustration of the MFD Alternative helm screen">
       <div class="scr-top"><span>HELM · UNDERWAY</span><span>N2K <b>● LIVE</b></span></div>
       <div class="scr-grid">
-        <div class="tile"><div class="k">Port engine</div><div class="v cy">1,850 <small>RPM</small></div><div class="bar"><i style="width:62%"></i></div></div>
-        <div class="tile"><div class="k">Stbd engine</div><div class="v cy">1,846 <small>RPM</small></div><div class="bar"><i style="width:61%"></i></div></div>
-        <div class="tile"><div class="k">Coolant</div><div class="v ok">182 <small>°F</small></div></div>
+        <div class="tile gauge"><div class="k">Port engine</div>
+          <svg viewBox="0 0 120 70" class="arc"><path d="M10 64 A50 50 0 0 1 110 64" class="trk"/><path id="g1" d="M10 64 A50 50 0 0 1 110 64" class="val" pathLength="100" stroke-dasharray="62 100"/></svg>
+          <div class="v cy"><span id="rpm1">1,850</span> <small>RPM</small></div></div>
+        <div class="tile gauge"><div class="k">Stbd engine</div>
+          <svg viewBox="0 0 120 70" class="arc"><path d="M10 64 A50 50 0 0 1 110 64" class="trk"/><path id="g2" d="M10 64 A50 50 0 0 1 110 64" class="val" pathLength="100" stroke-dasharray="61 100"/></svg>
+          <div class="v cy"><span id="rpm2">1,846</span> <small>RPM</small></div></div>
+        <div class="tile"><div class="k">Coolant P / S</div><div class="v ok">182 · 184 <small>°F</small></div></div>
         <div class="tile"><div class="k">House bank</div><div class="v ok">13.4 <small>V · 88%</small></div></div>
-        <div class="tile"><div class="k">Heading</div><div class="v">312° <small>T</small></div></div>
-        <div class="tile"><div class="k">Depth</div><div class="v warn">42 <small>ft</small></div></div>
+        <div class="tile"><div class="k">Heading</div><div class="v"><span id="hdg">312</span>° <small>T</small></div></div>
+        <div class="tile"><div class="k">Depth</div><div class="v warn"><span id="dep">42</span> <small>ft</small></div></div>
         <div class="wide">
-          <span class="chip on">AUTOPILOT · TRACK</span><span class="chip">BILGE FWD</span><span class="chip">BILGE AFT</span><span class="chip">WIPERS</span><span class="chip">WINDLASS</span>
+          <span class="chip on">AUTOPILOT · TRACK</span><span class="chip">BILGE FWD</span><span class="chip">BILGE AFT</span><span class="chip on">WIPERS</span><span class="chip">WINDLASS</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="features">
+<!-- WHY -->
+<section class="section" id="why">
+  <div class="wrap split">
+    <figure class="photo before"><img src="img/before-original-cat-display.jpg" alt="Original monochrome factory engine display at a yacht helm" loading="lazy" width="1050" height="1400"><figcaption>BEFORE · THE ORIGINAL FACTORY ENGINE DISPLAY</figcaption></figure>
+    <div>
+      <p class="mono">The problem</p>
+      <h2>Great boats, stuck with old screens</h2>
+      <p class="muted">Many well-built yachts still run the engine displays they left the factory with: small monochrome readouts, one brand per screen, alarms you can't hear over the engines, and pumps and wipers on switches scattered around the helm.</p>
+      <p class="muted">Replacing it all with new branded MFDs means new screens, new gateways, and often equipment that still won't talk to each other.</p>
+      <ul class="check">
+        <li>Keep the electronics you already own</li>
+        <li>See engines, systems and nav on one screen</li>
+        <li>Add controls and alarms the factory never offered</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section alt" id="features">
   <div class="wrap">
     <p class="mono">What it does</p>
     <h2>Everything at the helm, in one place</h2>
     <div class="grid grid-3" style="margin-top:28px">
-      <div class="card"><span class="ico">01 / ENGINES</span><h3>Engine monitoring</h3><p>Live RPM, temperatures, pressures and alarms from your engines' data network, with clear warnings instead of buried menus.</p></div>
+      <div class="card"><span class="ico">01 / ENGINES</span><h3>Engine monitoring</h3><p>Live RPM, temperatures, pressures and alarms for both engines, with clear warnings instead of buried menus.</p></div>
       <div class="card"><span class="ico">02 / AUTOPILOT</span><h3>Autopilot control</h3><p>Standby, Auto and Track from the same screen, over NMEA 2000.</p></div>
-      <div class="card"><span class="ico">03 / NAV</span><h3>Navigation data</h3><p>Heading, depth, position and wind from NMEA 2000 and 0183 sources, side by side with your chart software.</p></div>
+      <div class="card"><span class="ico">03 / NAV</span><h3>Navigation data</h3><p>Heading, depth, position and wind from NMEA 2000 and 0183, working alongside your chart software.</p></div>
       <div class="card"><span class="ico">04 / SYSTEMS</span><h3>Pumps, wipers, windlass</h3><p>Switch and watch bilge pumps, wipers and the windlass from the helm through relay control.</p></div>
       <div class="card"><span class="ico">05 / POWER</span><h3>Victron batteries</h3><p>State of charge, voltage and load from a Victron Cerbo GX, right next to your engine data.</p></div>
-      <div class="card"><span class="ico">06 / LOGS</span><h3>Checklists &amp; logs</h3><p>Pre-departure checklist, maintenance logs saved to the cloud, and a phone dashboard you can check from anywhere aboard.</p></div>
+      <div class="card"><span class="ico">06 / SONAR</span><h3>Sonar target marking</h3><p>Optional module that reads a scanning sonar's screen, alarms on strong returns and drops marked waypoints into your chart software.</p></div>
+      <div class="card"><span class="ico">07 / CHECKLISTS</span><h3>Pre-departure checklist</h3><p>Your own checklist at the helm, with items that tick themselves when the system sees them done.</p></div>
+      <div class="card"><span class="ico">08 / LOGS</span><h3>Maintenance logs</h3><p>Engine hours and logs saved to the cloud, so the history stays with the boat.</p></div>
+      <div class="card"><span class="ico">09 / MOBILE</span><h3>Phone dashboard</h3><p>Check engines and systems from your phone or tablet anywhere aboard, over the boat's Wi-Fi.</p></div>
     </div>
   </div>
 </section>
 
+<!-- COMPARE -->
+<section class="section" id="compare">
+  <div class="wrap" style="max-width:920px">
+    <p class="mono">Side by side</p>
+    <h2>Factory display vs. MFD Alternative</h2>
+    <div class="tbl-wrap">
+    <table class="cmp">
+      <thead><tr><th></th><th>Typical factory display</th><th class="us">MFD Alternative</th></tr></thead>
+      <tbody>
+        <tr><td>Engines, nav, power on one screen</td><td class="no">Usually separate</td><td class="yes">Yes</td></tr>
+        <tr><td>Mix equipment brands</td><td class="no">Often brand-locked</td><td class="yes">Standard NMEA data</td></tr>
+        <tr><td>Pumps, wipers, windlass control</td><td class="no">Separate switches</td><td class="yes">From the helm screen</td></tr>
+        <tr><td>Custom alarms &amp; layouts</td><td class="no">Limited</td><td class="yes">Set up for your boat</td></tr>
+        <tr><td>Checklists &amp; maintenance logs</td><td class="no">No</td><td class="yes">Built in</td></tr>
+        <tr><td>Phone / tablet view</td><td class="no">Model-dependent</td><td class="yes">Included</td></tr>
+        <tr><td>New features later</td><td class="no">Buy new hardware</td><td class="yes">Software updates</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
 <section class="section alt" id="how">
-  <div class="wrap split">
-    <div>
-      <p class="mono">How it works</p>
-      <h2>Standard hardware. Software you can grow.</h2>
-      <p class="muted">Factory MFDs lock you into one brand and one screen layout. MFD Alternative runs on a compact marine PC connected to your boat's network through proven gateways, so it can talk to the equipment you already have.</p>
-      <ul class="check">
-        <li>Connects to NMEA 2000 and NMEA 0183</li>
-        <li>Works alongside your chart software and existing displays</li>
-        <li>Relay boards add control of pumps, wipers and windlass</li>
-        <li>Phone and tablet dashboard over the boat's Wi-Fi</li>
-        <li>Screens and alarms set up for your boat, not a generic template</li>
-      </ul>
+  <div class="wrap">
+    <p class="mono">How it works</p>
+    <h2>Standard hardware. Software that grows with the boat.</h2>
+    <div class="flow" aria-label="System diagram">
+      <div class="node"><b>Your boat</b><span>Engines · autopilot · GPS · compass · depth · wind · Victron</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>Gateway</b><span>NMEA 2000 / 0183 network interface</span></div>
+      <div class="arrow">→</div>
+      <div class="node hi"><b>Helm computer</b><span>MFD Alternative software</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>Your screens</b><span>Helm display · phone · tablet</span></div>
     </div>
-    <figure class="photo"><img src="img/custom-autopilot-dial.jpg" alt="Custom autopilot dial on the helm screen" loading="lazy" width="1600" height="900"><figcaption>CUSTOM AUTOPILOT CONTROL ON THE HELM SCREEN</figcaption></figure>
+    <div class="split" style="margin-top:40px">
+      <div>
+        <ul class="check">
+          <li>Compact marine PC, set up for your engines and equipment</li>
+          <li>Connects to the NMEA network you already have</li>
+          <li>Relay boards add control of pumps, wipers and windlass</li>
+          <li>Runs beside your chart software and existing displays</li>
+          <li>Your factory controls stay in place as backup</li>
+        </ul>
+      </div>
+      <figure class="photo"><img src="img/custom-autopilot-dial.jpg" alt="Custom autopilot dial on the helm screen" loading="lazy" width="1600" height="900"><figcaption>CUSTOM AUTOPILOT CONTROL ON THE HELM SCREEN</figcaption></figure>
+    </div>
   </div>
 </section>
 
+<!-- PROVEN -->
 <section class="section" id="proven">
   <div class="wrap split">
-    <figure class="photo"><img src="img/helm-upgrade-kia-orana.jpg" alt="Upgraded helm aboard the Kia Orana" loading="lazy" width="1600" height="574"><figcaption>HELM UPGRADE ABOARD KIA ORANA</figcaption></figure>
     <div>
       <p class="mono">Proven aboard</p>
       <h2>Built on a real yacht, tested underway</h2>
       <p class="muted">MFD Alternative was developed aboard <b>Kia Orana</b>, a 65-foot-class motor yacht with twin Caterpillar diesels, and tested live on an underway passage from San Diego to San Pedro.</p>
-      <p class="muted">It's built and installed by Coast to Coast Marine Service in San Diego, with 20+ years in the marine industry.</p>
+      <div class="stats">
+        <div><b>2</b><span>Cat diesels monitored</span></div>
+        <div><b>1</b><span>screen for the whole helm</span></div>
+        <div><b>20+</b><span>years in the marine industry</span></div>
+      </div>
+      <p class="muted">Built and installed by <a href="https://coasttocoastmarineservice.com/">Coast to Coast Marine Service</a>, San Diego.</p>
     </div>
+    <figure class="photo"><img src="img/kia-orana-underway.jpg" alt="Motor yacht Kia Orana underway off San Diego" loading="lazy" width="1400" height="1050"><figcaption>KIA ORANA · SAN DIEGO</figcaption></figure>
+  </div>
+  <div class="wrap" style="margin-top:32px">
+    <figure class="photo"><img src="img/helm-upgrade-kia-orana.jpg" alt="Upgraded helm aboard the Kia Orana" loading="lazy" width="1600" height="574"><figcaption>THE UPGRADED HELM ABOARD KIA ORANA</figcaption></figure>
   </div>
 </section>
 
+<!-- OPTIONS -->
 <section class="section alt" id="buy">
   <div class="wrap">
     <p class="mono">Two ways to get it</p>
     <h2>Pick what fits your boat</h2>
     <div class="grid grid-2" style="margin-top:28px">
-      <div class="card offer"><span class="ico">OPTION A</span><h3>Ready-to-install box</h3><div class="price">PRICING ON REQUEST</div><p>A pre-configured helm computer with the software loaded, set up for your engines and equipment, ready for you or your electrician to connect.</p></div>
-      <div class="card offer"><span class="ico">OPTION B</span><h3>Installed on your boat</h3><div class="price">PRICING ON REQUEST</div><p>We survey your boat, install the system, wire relay control where needed, set up your screens and alarms, and test it with you underway. San Diego and by arrangement.</p></div>
+      <div class="card offer"><span class="ico">OPTION A</span><h3>Ready-to-install box</h3><div class="price">PRICING ON REQUEST</div>
+        <p>A pre-configured helm computer with the software loaded and set up for your engines and equipment, ready for you or your electrician to connect.</p>
+        <ul class="check sm"><li>Configured for your equipment list</li><li>Connection instructions</li><li>Setup support by phone</li></ul>
+        <a class="btn btn-ghost" href="#contact" data-opt="Ready-to-install box">Quote the box</a></div>
+      <div class="card offer best"><span class="tag-best">RECOMMENDED</span><span class="ico">OPTION B</span><h3>Installed on your boat</h3><div class="price">PRICING ON REQUEST</div>
+        <p>We survey your boat, install the system, wire relay control where needed, set up your screens and alarms, and test it with you underway.</p>
+        <ul class="check sm"><li>Survey and system design</li><li>Install, wiring and setup</li><li>Sea trial with you aboard</li></ul>
+        <a class="btn btn-pri" href="#contact" data-opt="Installed on my boat">Quote the install</a></div>
     </div>
     <div class="grid grid-3 steps" style="margin-top:16px">
       <div class="card"><h3>Tell us your boat</h3><p>Engines, electronics and what you want on the screen.</p></div>
@@ -122,24 +210,28 @@
   </div>
 </section>
 
+<!-- FAQ -->
 <section class="section" id="faq">
   <div class="wrap" style="max-width:820px">
     <p class="mono">FAQ</p>
     <h2>Questions</h2>
-    <details><summary>Does it replace my chartplotter?</summary><p>It can sit next to it or take over many of its jobs. Most owners keep their chart software and use MFD Alternative for engines, systems and alarms. We'll go through your setup and tell you what makes sense.</p></details>
+    <details><summary>Does it replace my chartplotter?</summary><p>It can sit next to it or take over many of its jobs. Most owners keep their chart software and use MFD Alternative for engines, systems and alarms. We'll look at your setup and tell you what makes sense.</p></details>
     <details><summary>Will it work with my engines and electronics?</summary><p>It reads standard NMEA 2000 and NMEA 0183 data. It was built around Caterpillar diesels and Yacht Devices gateways; other engines and brands are checked case by case. Send us your equipment list.</p></details>
-    <details><summary>What if the PC goes down?</summary><p>Your existing displays and breakers keep working. MFD Alternative adds to your systems — it doesn't remove your factory controls.</p></details>
+    <details><summary>What if the PC goes down?</summary><p>Your existing displays, breakers and helm controls keep working. MFD Alternative adds to your systems; it doesn't remove your factory controls.</p></details>
+    <details><summary>Can I see it on my phone?</summary><p>Yes. A dashboard runs over the boat's Wi-Fi so you can check engines and systems from a phone or tablet anywhere aboard.</p></details>
+    <details><summary>Do you install outside San Diego?</summary><p>Installs are based in San Diego, and other locations are by arrangement. The ready-to-install box can ship anywhere.</p></details>
     <details><summary>How much does it cost?</summary><p>It depends on the boat and how much you want on the screen. Use the form below and we'll send a quote.</p></details>
   </div>
 </section>
 
+<!-- CONTACT -->
 <section class="section alt" id="contact">
   <div class="wrap split">
     <div>
       <p class="mono">Get a quote</p>
       <h2>Tell us about your boat</h2>
-      <p class="muted">We'll reply with what MFD Alternative can do on your boat and a price.</p>
-      <p><a class="btn btn-ghost" href="tel:+16196782628">Call (619) 678-2628</a></p>
+      <p class="muted">We'll reply with what MFD Alternative can do on your boat and a price, usually within one business day.</p>
+      <p class="contact-lines"><a href="tel:+16196782628">(619) 678-2628</a><br><a href="mailto:steve@ctocms.com">steve@ctocms.com</a><br><span class="muted">Mon–Fri 8–5 · San Diego, CA</span></p>
     </div>
     <form class="form" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="83bec29a-d299-4fc5-9b81-f709c101b5b3">
@@ -156,7 +248,10 @@
         <div><label for="b">Boat (make, model, length)</label><input id="b" name="boat"></div>
         <div><label for="en">Engines</label><input id="en" name="engines" placeholder="e.g. twin Cat C12"></div>
       </div>
-      <div><label for="o">Interested in</label><select id="o" name="option"><option>Not sure yet</option><option>Ready-to-install box</option><option>Installed on my boat</option></select></div>
+      <div class="row">
+        <div><label for="o">Interested in</label><select id="o" name="option"><option>Not sure yet</option><option>Ready-to-install box</option><option>Installed on my boat</option></select></div>
+        <div><label for="l">Boat location</label><input id="l" name="location" placeholder="e.g. San Diego"></div>
+      </div>
       <div><label for="m">What do you want on the screen?</label><textarea id="m" name="message"></textarea></div>
       <button class="btn btn-pri" type="submit">Send request</button>
     </form>
@@ -167,9 +262,27 @@
 <footer class="ftr">
   <div class="wrap">
     <span>© <span id="y">2026</span> MFD Alternative · Built by <a href="https://coasttocoastmarineservice.com/">Coast to Coast Marine Service</a>, San Diego</span>
-    <span><a href="tel:+16196782628">(619) 678-2628</a></span>
+    <span><a href="tel:+16196782628">(619) 678-2628</a> · <a href="mailto:steve@ctocms.com">steve@ctocms.com</a></span>
   </div>
 </footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+
+<div class="mbar"><a href="tel:+16196782628">Call</a><a class="q" href="#contact">Get a quote</a></div>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-opt]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('o');if(s)s.value=a.dataset.opt}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let r1=1850,r2=1846,h=312,d=42;const f=n=>n.toLocaleString('en-US');
+  setInterval(()=>{
+    r1=Math.max(1780,Math.min(1920,r1+Math.round((Math.random()-.5)*14)));
+    r2=Math.max(1780,Math.min(1920,r2+Math.round((Math.random()-.5)*14)));
+    h=(h+Math.round((Math.random()-.5)*2)+360)%360;d=Math.max(36,Math.min(48,d+Math.round((Math.random()-.5)*2)));
+    document.getElementById('rpm1').textContent=f(r1);document.getElementById('rpm2').textContent=f(r2);
+    document.getElementById('hdg').textContent=String(h).padStart(3,'0');document.getElementById('dep').textContent=d;
+    document.getElementById('g1').setAttribute('stroke-dasharray',(r1/3000*100).toFixed(1)+' 100');
+    document.getElementById('g2').setAttribute('stroke-dasharray',(r2/3000*100).toFixed(1)+' 100');
+  },900);
+}
+</script>
 </body>
 </html>
