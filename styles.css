@@ -162,7 +162,7 @@ details[open] summary{color:var(--cyan)}
 @media (max-width:600px){.tile .v{font-size:20px}.tile .v small{font-size:10px}.scr-grid{gap:8px}.tile{padding:10px}}
 
 /* v3 images */
-.hero-img{position:relative;background:linear-gradient(90deg,rgba(7,19,31,.96) 0%,rgba(7,19,31,.85) 45%,rgba(7,19,31,.6) 100%),url(img/helm-concept-dusk.jpg) center/cover no-repeat}
+.hero-img{position:relative;background:linear-gradient(90deg,rgba(7,19,31,.96) 0%,rgba(7,19,31,.85) 45%,rgba(7,19,31,.6) 100%),url(img/helm-concept-final.jpg) center/cover no-repeat}
 .hero-img:after{content:"Concept illustration";position:absolute;right:12px;bottom:8px;font:500 10px var(--mono);color:rgba(255,255,255,.4);letter-spacing:.08em}
 .band{position:relative;border-top:1px solid var(--line);overflow:hidden;min-height:420px;display:flex;align-items:flex-end}
 .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
