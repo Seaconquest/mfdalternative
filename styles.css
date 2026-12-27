@@ -195,6 +195,20 @@ ol.steps-list li{margin-bottom:8px}
 @media (max-width:600px){.hero-band .band-txt{padding-top:130px}}
 .hero-band .lead{font-size:18px;color:#d7e3ee;max-width:600px}
 @media (min-width:980px){.hero-band{min-height:760px}}
-#screen .photo img{height:auto}
 .hdr .btn{white-space:nowrap}
 @media (max-width:440px){.logo small{letter-spacing:.06em;font-size:9px}.logo .logo-mark{width:34px;height:31px}.logo{gap:7px;font-size:15px}.hdr .btn{padding-left:12px;padding-right:12px;font-size:14px}}
+
+/* Real screen zoom (home page) */
+.tour{margin:24px 0 0}
+.tour-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tour-tabs[hidden]{display:none}
+.tour-tabs button{font:600 15px var(--sans);min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:none;color:var(--text);cursor:pointer}
+.tour-tabs button:hover{border-color:var(--cyan)}
+.tour-tabs button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.tour-tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.tour-stage{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0B141E}
+.tour-stage img{width:100%;height:auto}
+.tour.on .tour-stage{aspect-ratio:2000/942}
+.tour.on .tour-stage img{max-width:none;transform-origin:0 0;transition:transform .35s ease,width .35s ease}
+.tour-note{margin:14px 0 0;max-width:680px;text-wrap:pretty}
+@media (max-width:719px){.tour.on .tour-stage{aspect-ratio:1}.tour-tabs{display:grid;grid-template-columns:1fr 1fr}.tour-note{min-height:5em}}
