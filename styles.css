@@ -210,5 +210,5 @@ ol.steps-list li{margin-bottom:8px}
 .tour-stage img{width:100%;height:auto}
 .tour.on .tour-stage{aspect-ratio:2000/942}
 .tour.on .tour-stage img{max-width:none;transform-origin:0 0;transition:transform .35s ease,width .35s ease}
-.tour-note{margin:14px 0 0;max-width:680px}
+.tour-note{margin:14px 0 0;max-width:680px;text-wrap:pretty}
 @media (max-width:719px){.tour.on .tour-stage{aspect-ratio:1}.tour-tabs{display:grid;grid-template-columns:1fr 1fr}.tour-note{min-height:5em}}
