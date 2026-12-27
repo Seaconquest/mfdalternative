@@ -192,6 +192,7 @@ ol.steps-list li{margin-bottom:8px}
 
 .hero-band{border-top:0}
 .hero-band .band-txt{padding-top:200px}
+@media (max-width:600px){.hero-band .band-txt{padding-top:130px}}
 .hero-band .lead{font-size:18px;color:#d7e3ee;max-width:600px}
 @media (min-width:980px){.hero-band{min-height:760px}}
 #screen .photo img{height:auto}
