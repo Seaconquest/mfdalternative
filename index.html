@@ -71,7 +71,17 @@
     <p class="mono">The real software</p>
     <h2>This is the actual helm screen</h2>
     <p class="muted" style="max-width:680px">100% designed for TimeZero Professional, the navigation software Furuno sells and supports. The dial sits on top of your TimeZero charts. Engine RPM with the compass and autopilot ring, one-tap controls for sonar, cameras and more, and your pre-departure checklist, all on one display.</p>
-    <figure class="photo" style="margin-top:24px"><img src="img/mfd-display-real.jpg" alt="Real MFD Alternative screen: round RPM and compass dial with Wipers, Battery, Bilges, Windlass, Sonar, Camera and FISH AI buttons, next to the pre-departure checklist, shown with sample data" width="2000" height="942"><figcaption>THE REAL MFD ALTERNATIVE SOFTWARE · SAMPLE DATA SHOWN</figcaption></figure>
+    <figure class="tour" id="tour">
+      <div class="tour-tabs" role="group" aria-label="Zoom in on part of the screen" hidden>
+        <button type="button" data-view="dial" aria-pressed="false">Engine dial</button>
+        <button type="button" data-view="controls" aria-pressed="false">Controls</button>
+        <button type="button" data-view="checklist" aria-pressed="false">Checklist</button>
+        <button type="button" data-view="all" aria-pressed="true">Whole screen</button>
+      </div>
+      <div class="tour-stage"><img src="img/mfd-display-real.jpg" alt="Real MFD Alternative screen: round RPM and compass dial above a row of one-tap buttons and a status bar with live depth, next to the pre-departure checklist, shown with sample data" width="2000" height="942"></div>
+      <p class="tour-note" aria-live="polite">The dial and controls sit on the left, with your pre-departure checklist open beside them.</p>
+      <figcaption>The real MFD Alternative software, sample data shown</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -293,6 +303,31 @@
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 document.querySelectorAll('[data-opt]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('o');if(s)s.value=a.dataset.opt}));
+// Real screen: zoom to one part at a time. Boxes are x, y, width, height in the 2000 x 942 screenshot.
+(()=>{
+  const t=document.getElementById('tour');if(!t)return;
+  const stage=t.querySelector('.tour-stage'),img=stage.querySelector('img'),note=t.querySelector('.tour-note'),btns=[...t.querySelectorAll('button')];
+  const phone=matchMedia('(max-width:719px)');
+  const views={
+    dial:{box:[165,150,500,490],text:'Engine RPM in the middle, with green, yellow and red ranges you read at a glance. The compass runs around the outside.'},
+    controls:{box:[20,560,790,372],text:'Battery, sonar and camera are one tap away. The bar below shows live depth.'},
+    checklist:{box:[826,30,1144,539],small:[845,235,690,690],text:'Items tick themselves when the system sees them done: engines running, compass reading, depth confirmed.'},
+    all:{box:[0,0,2000,942],text:note.textContent}
+  };
+  let cur='all';
+  const draw=()=>{
+    const v=views[cur],[x,y,w,h]=(phone.matches&&v.small)||v.box,W=stage.clientWidth,H=stage.clientHeight;
+    const k=Math.min(W/w,H/h),iw=2000*k,ih=942*k;
+    const place=(size,full,mid)=>full<=size?(size-full)/2:Math.min(0,Math.max(size-full,size/2-mid*k));
+    img.style.width=iw+'px';
+    img.style.transform=`translate(${place(W,iw,x+w/2)}px,${place(H,ih,y+h/2)}px)`;
+  };
+  const show=n=>{cur=n;note.textContent=views[n].text;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===n));draw()};
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+  t.querySelector('.tour-tabs').hidden=false;t.classList.add('on');
+  show(phone.matches?'dial':'all');
+  addEventListener('resize',draw);
+})();
 </script>
 </body>
 </html>
