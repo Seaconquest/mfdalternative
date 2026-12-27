@@ -23,7 +23,8 @@ p{margin:0 0 14px}
 .hdr{position:sticky;top:0;z-index:50;background:rgba(7,19,31,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hdr .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.02em;white-space:nowrap}
-.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.logo .logo-mark{width:44px;height:40px;flex:none}
+.logo b.hl{font-weight:800}
 .logo small{font:500 11px var(--mono);color:var(--muted);letter-spacing:.14em}
 .nav{display:none;gap:6px;margin-left:auto;align-items:center}
 .nav a{color:var(--text);text-decoration:none;font-size:14px;white-space:nowrap;padding:6px 11px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:rgba(255,255,255,.03)}
@@ -194,3 +195,5 @@ ol.steps-list li{margin-bottom:8px}
 .hero-band .lead{font-size:18px;color:#d7e3ee;max-width:600px}
 @media (min-width:980px){.hero-band{min-height:760px}}
 #screen .photo img{height:auto}
+.hdr .btn{white-space:nowrap}
+@media (max-width:440px){.logo small{letter-spacing:.06em;font-size:9px}.logo .logo-mark{width:34px;height:31px}.logo{gap:7px;font-size:15px}.hdr .btn{padding-left:12px;padding-right:12px;font-size:14px}}
