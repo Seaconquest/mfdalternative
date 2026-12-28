@@ -245,3 +245,8 @@ ol.steps-list li{margin-bottom:8px}
   .tz-flow{grid-template-columns:1fr;align-content:center;gap:28px;padding:0 20px}
   .tz-flow .to:after{content:"⟶"}.tz-flow .back:after{content:"⟵"}
 }
+
+/* Screens block (home page) */
+.screens{display:grid;gap:8px 48px;margin-top:56px}
+.screens .tz-spec{margin:0}
+@media (min-width:980px){.screens{grid-template-columns:1fr 1.5fr}.screens .tz-spec div{grid-template-columns:180px 1fr}}
