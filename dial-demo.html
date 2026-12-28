@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autopilot dial demo | MFD Alternative</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07131f;--bg2:#0b1c2b;--ink:#e8eef4;--mute:#93a4b4;--cy:#38D1E0;--line:#1d3346}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07131F;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1180px;margin:0 auto;padding:8px 4px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.stage{order:-1}}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:17px;max-width:34em;margin:0 0 28px}
+ol{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+ol button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px 1fr;gap:14px;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(11,28,43,.6);cursor:pointer;transition:border-color .3s,background .3s}
+ol button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+ol .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--line);color:var(--mute);transition:all .3s}
+ol b{display:block;font-size:18px;margin-bottom:2px}
+ol span.t{color:var(--mute);font-size:15px}
+ol .bar{grid-column:1/-1;height:3px;border-radius:3px;background:var(--line);overflow:hidden;display:none}
+ol .bar i{display:block;height:100%;width:0;background:var(--cy)}
+ol button.on{border-color:var(--cy);background:rgba(61,213,227,.08)}
+ol button.on .n{border-color:var(--cy);background:var(--cy);color:#04202a}
+ol button.on .bar{display:block}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl button{min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-weight:600}
+.ctl button.pri{background:var(--cy);border-color:var(--cy);color:#04202a}
+.note{color:var(--mute);font-size:13px;margin-top:18px}
+.stage{position:relative}
+.stage svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.cap{text-align:center;color:var(--cy);font-weight:600;font-size:15px;min-height:24px;margin-top:6px}
+</style>
+<main>
+  <section>
+    <ol id="steps">
+      <li><button data-i="0"><span class="n">1</span><span><b>Hold to engage</b><span class="t">Hold the button for one second. The ring fills, then Auto takes the helm. No accidental engages.</span></span><span class="bar"><i></i></span></button></li>
+      <li><button data-i="1"><span class="n">2</span><span><b>Turn to steer</b><span class="t">Every click is exactly 1°. Clockwise for starboard, counter-clockwise for port. Green or red arrows show which way the boat is turning.</span></span><span class="bar"><i></i></span></button></li>
+      <li><button data-i="2"><span class="n">3</span><span><b>Tap for Standby</b><span class="t">One tap hands the helm back. Instant, every time.</span></span><span class="bar"><i></i></span></button></li>
+    </ol>
+    <div class="ctl">
+      <button class="pri" id="play">Pause</button>
+      <button id="replay">Replay</button>
+    </div>
+    <p class="note">Screen layout and behaviour taken from the dial firmware (v1.2). Heading values in the demo are simulated.</p>
+  </section>
+
+  <section class="stage">
+    <svg id="dial" viewBox="-50 0 600 500" role="img" aria-label="Animated autopilot dial">
+      <defs>
+        <radialGradient id="metal" cx="40%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#e9edf0"/><stop offset=".45" stop-color="#9aa3ab"/><stop offset=".8" stop-color="#5b636b"/><stop offset="1" stop-color="#3a4147"/>
+        </radialGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2a2f34"/><stop offset=".5" stop-color="#0b0d0f"/><stop offset="1" stop-color="#3a4046"/>
+        </linearGradient>
+        <radialGradient id="glass" cx="35%" cy="25%" r="75%">
+          <stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="scr"><circle cx="180" cy="180" r="180"/></clipPath>
+      </defs>
+      <!-- knurled knob -->
+      <circle cx="250" cy="250" r="236" fill="url(#metal)"/>
+      <g id="knurl"></g>
+      <circle cx="250" cy="250" r="236" fill="none" stroke="#1d2226" stroke-width="2"/>
+      <circle cx="250" cy="250" r="200" fill="url(#rim)"/>
+      <!-- screen, firmware coordinates 360x360 -->
+      <g transform="translate(70 70)">
+        <g clip-path="url(#scr)" id="screen">
+          <circle cx="180" cy="180" r="180" fill="#000"/>
+          <circle id="ring" cx="180" cy="180" r="176.5" fill="none" stroke-width="6"/>
+          <text id="mode" x="180" y="73" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="31"></text>
+          <text id="hdg" x="180" y="168" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="94"></text>
+          <text id="sub" x="180" y="210" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"></text>
+          <g id="chev"></g>
+          <text id="msg" x="180" y="232" text-anchor="middle" fill="#ffa500" font-family="Arial,Helvetica,sans-serif" font-size="15"></text>
+          <circle id="btn" cx="180" cy="292" r="50" stroke-width="2"/>
+          <path id="arc" fill="none" stroke="#00fc42" stroke-width="8" stroke-linecap="round"/>
+          <text id="bt1" x="180" y="291" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="21"></text>
+          <text id="bt2" x="180" y="315" text-anchor="middle" fill="#7b7d7b" font-family="Arial,Helvetica,sans-serif" font-size="15"></text>
+          <g id="finger" opacity="0">
+            <circle id="ripple" cx="180" cy="300" r="30" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="180" cy="300" r="26" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+          </g>
+          <circle cx="180" cy="180" r="180" fill="url(#glass)"/>
+        </g>
+      </g>
+      <!-- turn cues -->
+      <g id="cue" font-family="Inter,sans-serif" font-weight="800" font-size="22"></g>
+    </svg>
+    <div class="cap" id="cap"></div>
+  </section>
+</main>
+
+<script>
+{
+const LOOP = 16;
+const C = {green:'#00fc42', red:'#f81410', blue:'#2aa8ff', grey:'#7b7d7b', dgreen:'#006400', dred:'#500000'};
+// knob clicks: [time, +1 / -1]
+const clicks = [];
+for (let i = 0; i < 8; i++) clicks.push([4.6 + i * 0.33, 1]);
+for (let i = 0; i < 12; i++) clicks.push([8.6 + i * 0.22, -1]);
+const ENG = 3.1, STB = 13.1, HOLD0 = 2.1;
+const steps = [[0, 4.4, 'Hold 1 second to engage'], [4.4, 12.6, '1 click = 1°'], [12.6, LOOP, 'Tap once: Standby']];
+const $ = id => document.getElementById(id);
+const ns = 'http://www.w3.org/2000/svg';
+
+// knurling
+const kn = $('knurl');
+for (let i = 0; i < 120; i++) {
+  const l = document.createElementNS(ns, 'line');
+  const a = i * 3 * Math.PI / 180;
+  l.setAttribute('x1', 250 + 204 * Math.cos(a)); l.setAttribute('y1', 250 + 204 * Math.sin(a));
+  l.setAttribute('x2', 250 + 234 * Math.cos(a)); l.setAttribute('y2', 250 + 234 * Math.sin(a));
+  l.setAttribute('stroke', i % 2 ? '#2f363c' : '#f4f6f8'); l.setAttribute('stroke-opacity', i % 2 ? .55 : .35); l.setAttribute('stroke-width', 2);
+  kn.appendChild(l);
+}
+
+const mode = t => (t >= ENG && t < STB) ? 1 : 0;
+const setAt = t => 142 + clicks.reduce((s, [ct, d]) => s + (ct <= t && ct >= ENG ? d : 0), 0);
+function heading(t) {          // boat follows the set course, max ~2.2°/s
+  let h = 142;
+  for (let x = 0; x < t; x += 1 / 30) {
+    if (mode(x) === 1) { const e = setAt(x) - h; h += Math.max(-2.2, Math.min(2.2, e * 0.9)) / 30; }
+  }
+  return h;
+}
+const pad = v => String(((Math.round(v) % 360) + 360) % 360).padStart(3, '0');
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - (1 - x) ** 3;
+
+function chevrons(offs) {
+  const g = $('chev'); g.innerHTML = '';
+  if (Math.abs(offs) < 0.5) return;
+  const stbd = offs > 0, n = Math.abs(offs) < 5 ? 1 : Math.abs(offs) < 11 ? 2 : 3;
+  for (let i = 0; i < n; i++) {
+    const x = stbd ? 268 + i * 17 : 92 - i * 17, y = 203, a = 14, b = 13;
+    const p = stbd ? `${x - a / 2},${y - b} ${x - a / 2},${y + b} ${x + a / 2 + 2},${y}`
+                   : `${x + a / 2},${y - b} ${x + a / 2},${y + b} ${x - a / 2 - 2},${y}`;
+    const el = document.createElementNS(ns, 'polygon');
+    el.setAttribute('points', p); el.setAttribute('fill', stbd ? C.green : C.red);
+    g.appendChild(el);
+  }
+}
+
+function renderAt(t) {
+  t = ((t % LOOP) + LOOP) % LOOP;
+  const m = mode(t), set = setAt(t), hd = heading(t);
+  const fade = Math.min(1, t / 0.4, (LOOP - t) / 0.5);
+  $('screen').setAttribute('opacity', fade.toFixed(3));
+
+  const mc = m ? C.green : C.grey;
+  $('ring').setAttribute('stroke', mc);
+  $('mode').textContent = m ? 'AUTO' : 'STANDBY';
+  $('mode').setAttribute('fill', mc);
+  $('hdg').innerHTML = pad(hd) + '<tspan font-size="46" dy="-38">°</tspan>';
+
+  const sub = $('sub');
+  if (m) { sub.textContent = 'SET ' + pad(set); sub.setAttribute('fill', '#fff'); sub.setAttribute('font-size', 22); sub.setAttribute('font-weight', 700); sub.setAttribute('y', 211); chevrons(set - hd); }
+  else { sub.textContent = 'turn = 1 deg in AUTO'; sub.setAttribute('fill', C.grey); sub.setAttribute('font-size', 15); sub.setAttribute('font-weight', 400); sub.setAttribute('y', 208); chevrons(0); }
+
+  const msg = (t >= ENG && t < ENG + 1.8) ? 'ENGAGE sent' : (t >= STB && t < STB + 1.8) ? 'STANDBY sent' : '';
+  $('msg').textContent = msg;
+
+  $('btn').setAttribute('fill', m ? C.dred : C.dgreen);
+  $('btn').setAttribute('stroke', m ? C.red : C.green);
+  $('bt1').textContent = m ? 'STBY' : 'AUTO';
+  $('bt2').textContent = m ? 'tap' : 'hold';
+
+  // hold arc
+  const holding = t >= HOLD0 && t < ENG;
+  const p = holding ? Math.min(1, (t - HOLD0) / (ENG - HOLD0)) : 0;
+  if (p > 0.01) {
+    const a = (p * 360 - 90) * Math.PI / 180, large = p > 0.5 ? 1 : 0;
+    const x = 180 + 56 * Math.cos(a), y = 292 + 56 * Math.sin(a);
+    $('arc').setAttribute('d', p >= 0.999 ? 'M180 236 a56 56 0 1 1 -0.01 0' : `M180 236 A56 56 0 ${large} 1 ${x.toFixed(2)} ${y.toFixed(2)}`);
+  } else $('arc').setAttribute('d', '');
+
+  // finger
+  let fo = 0, rip = 0;
+  if (t >= 1.8 && t < 3.6) { fo = Math.min(1, (t - 1.8) / .3, (3.6 - t) / .3); rip = t - HOLD0; }
+  if (t >= 12.8 && t < 13.6) { fo = Math.min(1, (t - 12.8) / .3, (13.6 - t) / .3); rip = t - STB; }
+  $('finger').setAttribute('opacity', Math.max(0, fo).toFixed(2));
+  const rr = rip > 0 ? 26 + (rip % .8) * 50 : 26;
+  $('ripple').setAttribute('r', rr.toFixed(1));
+  $('ripple').setAttribute('stroke-opacity', rip > 0 ? (1 - (rip % .8) / .8).toFixed(2) : 0);
+
+  // knob rotation: 18° per detent, eased
+  let ang = 0;
+  clicks.forEach(([ct, d]) => { ang += d * 18 * ease((t - ct) / 0.12); });
+  kn.setAttribute('transform', `rotate(${ang.toFixed(2)} 250 250)`);
+
+  // +1° / -1° floaters beside the knob
+  const cue = $('cue'); let h = '';
+  clicks.forEach(([ct, d]) => {
+    const k = (t - ct) / 0.7;
+    if (k >= 0 && k < 1) {
+      const x = d > 0 ? 515 : -15, y = 250 - k * 70;
+      h += `<text x="${x}" y="${y.toFixed(1)}" text-anchor="middle" fill="${d > 0 ? C.green : C.red}" opacity="${(1 - k).toFixed(2)}">${d > 0 ? '+1°' : '−1°'}</text>`;
+    }
+  });
+  cue.innerHTML = h;
+
+  // steps panel
+  const si = steps.findIndex(([a, b]) => t >= a && t < b);
+  document.querySelectorAll('#steps button').forEach((b, i) => {
+    b.classList.toggle('on', i === si);
+    if (i === si) b.querySelector('.bar i').style.width = ((t - steps[i][0]) / (steps[i][1] - steps[i][0]) * 100).toFixed(1) + '%';
+  });
+  $('cap').textContent = si >= 0 ? steps[si][2] : '';
+}
+window.renderAt = renderAt; window.LOOP = LOOP;
+
+let t = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = null;
+function frame(now) {
+  if (last !== null && playing) t = (t + (now - last) / 1000) % LOOP;
+  last = now; renderAt(t);
+  if (!window.__still) requestAnimationFrame(frame);
+}
+const pb = $('play');
+const sync = () => pb.textContent = playing ? 'Pause' : 'Play';
+pb.addEventListener('click', () => { playing = !playing; sync(); });
+$('replay').addEventListener('click', () => { t = 0; playing = true; sync(); });
+document.querySelectorAll('#steps button').forEach(b => b.addEventListener('click', () => {
+  t = steps[+b.dataset.i][0] + (b.dataset.i === '0' ? 0.01 : 0); playing = true; sync();
+}));
+sync();
+if (!playing) t = 6.5;
+renderAt(t);
+requestAnimationFrame(frame);
+}
+</script>
+<script>{const post=()=>parent.postMessage({dialDemoHeight:Math.ceil(document.querySelector("main").getBoundingClientRect().height)},"*");new ResizeObserver(post).observe(document.body);addEventListener("load",post);}</script>
+</body>
+</html>
