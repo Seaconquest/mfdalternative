@@ -212,3 +212,36 @@ ol.steps-list li{margin-bottom:8px}
 .tour.on .tour-stage img{max-width:none;transform-origin:0 0;transition:transform .35s ease,width .35s ease}
 .tour-note{margin:14px 0 0;max-width:680px;text-wrap:pretty}
 @media (max-width:719px){.tour.on .tour-stage{aspect-ratio:1}.tour-tabs{display:grid;grid-template-columns:1fr 1fr}.tour-note{min-height:5em}}
+
+/* TimeZero page */
+.tz-dial{margin:0;background:#0C131C;border:1px solid var(--line);border-radius:12px;padding:20px 20px 8px;text-align:center}
+.tz-dial img{width:100%;max-width:400px;height:auto;margin:0 auto}
+.tz-dial figcaption,.tz-check figcaption{font:400 14px/1.5 var(--sans);letter-spacing:0;color:var(--muted)}
+.tz-intro{max-width:680px}
+.tz-link{display:grid;margin-top:28px}
+.tz-side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.tz-side.us{border-color:var(--cyan)}
+.tz-side ul{margin:0;padding:0;list-style:none}
+.tz-side li{padding:10px 0;border-top:1px solid var(--line)}
+.tz-flow{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 8px}
+.tz-flow p{margin:0;font-weight:600;font-size:15px;line-height:1.35;text-align:center}
+.tz-flow .to{color:var(--cyan)}.tz-flow .back{color:var(--amber)}
+.tz-flow p:after{content:"↓";display:block;font-size:28px;line-height:1.2}
+.tz-flow .back:after{content:"↑"}
+.tz-check{margin:28px 0 0}
+.tz-check img{width:100%;height:auto;border-radius:6px}
+.tz-spec{margin:24px 0 14px}
+.tz-spec div{padding:14px 0;border-top:1px solid var(--line)}
+.tz-spec dt{font-weight:600}
+.tz-spec dd{margin:0;color:var(--muted)}
+.tz-src{font-size:15px;margin-bottom:22px}
+@media (max-width:719px){.tz-check img{aspect-ratio:640/97;object-fit:cover;object-position:left}}
+@media (min-width:720px){
+  .tz-spec div{display:grid;grid-template-columns:150px 1fr;gap:20px}
+}
+@media (min-width:980px){
+  .tz-hero{grid-template-columns:1.35fr 1fr}
+  .tz-link{grid-template-columns:1fr 240px 1fr}
+  .tz-flow{grid-template-columns:1fr;align-content:center;gap:28px;padding:0 20px}
+  .tz-flow .to:after{content:"⟶"}.tz-flow .back:after{content:"⟵"}
+}
