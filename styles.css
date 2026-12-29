@@ -303,3 +303,4 @@ ol.steps-list li{margin-bottom:8px}
 /* Discontinued displays guide */
 .jump{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px 24px}
 .jump a{display:inline-block;padding:10px 0;font-weight:600}
+.notice{max-width:62ch;margin:20px 0;padding:14px 18px;border:1px solid #f2a93b;border-radius:6px;color:var(--text)}
