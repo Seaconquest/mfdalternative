@@ -304,3 +304,10 @@ ol.steps-list li{margin-bottom:8px}
 .jump{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px 24px}
 .jump a{display:inline-block;padding:10px 0;font-weight:600}
 .notice{max-width:62ch;margin:20px 0;padding:14px 18px;border:1px solid #f2a93b;border-radius:6px;color:var(--text)}
+@media (max-width:719px){.eng-check img{aspect-ratio:auto}}
+/* Sample data badge on real screen pictures (engine page) */
+#real-screen .tz-dial,.eng-check picture{position:relative;display:block}
+#real-screen .tz-dial:before,.eng-check picture:after{content:"SAMPLE DATA";position:absolute;background:var(--amber);color:#14120b;font:700 12px/1 var(--sans);padding:5px 7px;border-radius:4px}
+#real-screen .tz-dial:before{left:12px;top:12px}
+.eng-check picture:after{right:6px;bottom:5px}
+.eng-check img{display:block}
