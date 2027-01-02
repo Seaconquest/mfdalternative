@@ -145,7 +145,7 @@
 
   /* ---------- REPLACE: before / after slider (drag it) ---------- */
   function swap(el) {
-    el.innerHTML = `<div class="ba"><img src="/img/mfd-display-real.webp" alt="MFD Alternative screen with engine dial, buttons and checklist (sample data)"><div class="ba-b"><img src="/img/before-original-cat-display.webp" alt="Small factory Caterpillar engine display"></div><span class="ba-l">Factory display</span><span class="ba-r">MFD Alternative, sample data</span><div class="ba-h"><i></i></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the factory display and MFD Alternative"></div>`;
+    el.innerHTML = `<div class="ba"><img src="/img/mfd-display-real.webp" alt="MFD Alternative screen with engine dial, buttons and checklist (sample data)"><div class="ba-b"><img src="/img/before-original-cat-display.webp" alt="Small factory Caterpillar engine display"></div><span class="ba-l">Factory display</span><span class="ba-r">MFD Alternative, sample data</span><div class="ba-h"><i></i></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the factory display and MFD Alternative"></div><p class="muted" style="font-size:14px;margin:0;padding:10px 14px">Two screens compared. We have not tested MFD Alternative as a replacement for a factory engine display.</p>`;
     const b = q(el, '.ba-b'), h = q(el, '.ba-h'), r = q(el, 'input');
     let user = false;
     const set = v => { b.style.clipPath = `inset(0 ${100 - v}% 0 0)`; h.style.left = v + '%'; };
@@ -155,10 +155,11 @@
   }
 
   const R = { engines, power, systems, flow, swap };
+  const SAY = { engines: 'Animated demo: port and starboard RPM, coolant, oil pressure and fuel rate, with a low oil pressure alarm', power: 'Animated demo: solar and shore power charging a battery bank that feeds the house loads', systems: 'Animated demo: bilge pump, wipers and windlass switching on and off', flow: 'Diagram: engines, GPS, autopilot, Victron, radar and sonar feed the helm computer, which feeds every screen' };
   const live = [];
   document.querySelectorAll('.anim[data-anim]').forEach(el => {
     const f = R[el.dataset.anim]; if (!f) return;
-    try { const up = f(el); const item = { el, up, vis: true }; live.push(item); up(RM ? 7.3 : 0); } catch (e) { console.error(e); }
+    try { const up = f(el); if (SAY[el.dataset.anim]) el.firstChild.setAttribute('aria-label', SAY[el.dataset.anim]); const item = { el, up, vis: true }; live.push(item); up(RM ? 7.3 : 0); } catch (e) { console.error(e); }
   });
   if (!RM && live.length) {
     const io = new IntersectionObserver(es => es.forEach(e => { const it = live.find(x => x.el === e.target); if (it) it.vis = e.isIntersecting; }));
@@ -195,7 +196,10 @@
         <p class="muted" style="font-size:13px;margin:8px 0 0">No payment now. We confirm your equipment fits, then your price and ship date.</p>
       </div>`;
     const viz = q(B, '#bv');
-    function draw() {
+    // 8 wireless screens is the limit for one box, counting the included kit.
+    const most = it => it.max - (it.id === 'wifi' && st.free === 'wifi' ? 1 : 0);
+    function draw(touched) {
+      items.forEach(it => { st.q[it.id] = Math.min(most(it), st.q[it.id]); });
       const n = { ...st.q }; n[st.free] = (n[st.free] || 0) + 1;
       const extras = Object.values(st.q).reduce((a, b) => a + b, 0);
       const freeX = st.launch ? Math.min(3, extras) : 0;
@@ -203,10 +207,11 @@
       q(B, '#tot').textContent = '$' + total.toLocaleString('en-US');
       q(B, '#sv').textContent = freeX ? `Launch offer saves $${(freeX * EACH).toLocaleString('en-US')} + free setup` : extras ? `${extras} add-on${extras > 1 ? 's' : ''}` : 'Box with your included option';
       items.forEach(it => q(B, `#q-${it.id}`).textContent = st.q[it.id]);
-      B.querySelectorAll('[data-free]').forEach(b => b.setAttribute('aria-checked', b.dataset.free === st.free));
+      B.querySelectorAll('[data-free]').forEach(b => { b.setAttribute('aria-checked', b.dataset.free === st.free); b.tabIndex = b.dataset.free === st.free ? 0 : -1; });
       q(B, '#launch').checked = st.launch;
       const lines = [`Included option: ${freeNames[st.free]}`, ...items.filter(it => st.q[it.id]).map(it => `${st.q[it.id]} × ${it.name}`), st.launch ? 'Launch offer: yes' : '', `Estimated total: $${total.toLocaleString('en-US')}`].filter(Boolean);
       q(B, '#go').href = '/quote?setup=' + encodeURIComponent(lines.join('\n'));
+      if (touched && window.mfdSetup) window.mfdSetup('build', lines.join('\n'));
       try { sessionStorage.setItem('mfd-build', JSON.stringify(st)); } catch (e) {}
       // visual: box in the middle, everything you add wired to it
       let s = `<defs><linearGradient id="bx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a55"/><stop offset="1" stop-color="#0c1f30"/></linearGradient></defs>
@@ -232,24 +237,18 @@
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.free) st.free = b.dataset.free;
       const it = items.find(x => x.id === (b.dataset.p || b.dataset.m));
-      if (it) st.q[it.id] = Math.max(0, Math.min(it.max, st.q[it.id] + (b.dataset.p ? 1 : -1)));
-      draw();
+      if (it) st.q[it.id] = Math.max(0, Math.min(most(it), st.q[it.id] + (b.dataset.p ? 1 : -1)));
+      draw(true);
     });
-    q(B, '#launch').addEventListener('change', e => { st.launch = e.target.checked; draw(); });
+    q(B, '.bld-free').addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return;
+      e.preventDefault();
+      const ids = Object.keys(freeNames);
+      st.free = ids[(ids.indexOf(st.free) + step + ids.length) % ids.length];
+      draw(true);
+      q(B, `[data-free=${st.free}]`).focus();
+    });
+    q(B, '#launch').addEventListener('change', e => { st.launch = e.target.checked; draw(true); });
     draw();
-  }
-
-  /* ---------- quote page: carry the chosen setup into the form ---------- */
-  const setup = new URLSearchParams(location.search).get('setup');
-  const qf = document.querySelector('form.form');
-  if (setup && qf) {
-    let h = qf.querySelector('input[name="setup"]');
-    if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'setup'; qf.appendChild(h); }
-    h.value = setup;
-    const box = document.createElement('div');
-    box.className = 'setup-sum';
-    box.innerHTML = '<b>Your setup</b>';
-    setup.split('\n').forEach(l => { const p = document.createElement('div'); p.textContent = l; box.appendChild(p); });
-    qf.prepend(box);
   }
 })();

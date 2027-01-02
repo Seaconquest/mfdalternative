@@ -1,4 +1,4 @@
-/* Check my boat, v1.0
+/* Check my boat, v1.1
    Six questions. Every answer adds one line to the checklist: ok (green), check (amber) or no (red).
    It states only what the site already says elsewhere. It never promises a fit: a person confirms that before an order. */
 (function () {
@@ -59,4 +59,6 @@
   }
   root.addEventListener('change', draw);
   draw();
+  // Coming back with the browser's Back button: it restores the ticks after this script ran, so draw again.
+  window.addEventListener('pageshow', function () { done = done || keys.every(pick); draw(); });
 })();

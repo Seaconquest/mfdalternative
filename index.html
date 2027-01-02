@@ -14,16 +14,17 @@
 <meta property="og:title" content="MFD Alternative | Helm Computer for Yachts on NMEA 2000">
 <meta property="og:description" content="A helm computer for yachts: engines, autopilot, radar, sonar and Victron power on every screen. Designed for TimeZero. $6,490, ships in 72 hours.">
 <meta property="og:image" content="https://mfdalternative.com/img/helm-concept-final-v2.jpg">
+<meta property="og:url" content="https://mfdalternative.com/">
 <meta property="og:type" content="website">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=11">
+<link rel="stylesheet" href="/styles.css?v=12">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://mfdalternative.com/#site","name":"MFD Alternative","url":"https://mfdalternative.com/","publisher":{"@id":"https://mfdalternative.com/#org"}},
 {"@type":"Product","@id":"https://mfdalternative.com/#box","name":"MFD Alternative","description":"PC-based helm system for engine monitoring, autopilot control, radar, sonar target marking, Victron power, legacy NMEA 0183 systems and NMEA 2000 navigation.","brand":{"@type":"Brand","name":"MFD Alternative"},"url":"https://mfdalternative.com/","image":"https://mfdalternative.com/img/helm-upgrade-kia-orana.jpg","offers":{"@type":"Offer","price":"6490","priceCurrency":"USD","url":"https://mfdalternative.com/options-and-pricing"}},
 {"@type":"Organization","@id":"https://mfdalternative.com/#org","logo":"https://mfdalternative.com/img/logo-mark.svg","name":"MFD Alternative","url":"https://mfdalternative.com/","telephone":"+1-619-678-2628","email":"steve@ctocms.com","parentOrganization":{"@type":"LocalBusiness","name":"Coast to Coast Marine Service","url":"https://coasttocoastmarineservice.com/"}},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Does it replace my chartplotter?","acceptedAnswer":{"@type":"Answer","text":"It can sit next to it or take over many of its jobs. Most owners keep their chart software and use MFD Alternative for engines, systems and alarms."}},
+{"@type":"Question","name":"Does it replace my chartplotter?","acceptedAnswer":{"@type":"Answer","text":"It can sit next to it or take over many of its jobs. We suggest keeping your chart software and using MFD Alternative for engines, systems and alarms."}},
 {"@type":"Question","name":"Will it work with my engines and electronics?","acceptedAnswer":{"@type":"Answer","text":"It reads standard NMEA 2000 and NMEA 0183 data. It was built around Caterpillar diesels and Yacht Devices gateways; other engines and brands are checked case by case."}},
 {"@type":"Question","name":"What if the PC goes down?","acceptedAnswer":{"@type":"Answer","text":"Your existing displays, breakers and helm controls keep working. MFD Alternative adds to your systems; it doesn't remove your factory controls."}}
 ]}
@@ -197,7 +198,7 @@
   <div class="wrap" style="max-width:820px">
     <h2>Questions owners ask</h2>
     <details><summary>Will it work with my engines and electronics?</summary><p>It reads standard NMEA 2000 and NMEA 0183 data. It was built around Caterpillar diesels and Yacht Devices gateways; other engines and brands are checked case by case. <a href="/check-my-boat">Check your boat</a> in about a minute.</p></details>
-    <details><summary>Does it replace my chartplotter?</summary><p>It can sit next to it or take over many of its jobs. Most owners keep their chart software and use MFD Alternative for engines, systems and alarms. We'll look at your setup and tell you what makes sense. See <a href="/pc-vs-mfd">boat PC or multifunction display</a>.</p></details>
+    <details><summary>Does it replace my chartplotter?</summary><p>It can sit next to it or take over many of its jobs. We suggest keeping your chart software and using MFD Alternative for engines, systems and alarms. We'll look at your setup and tell you what makes sense. See <a href="/pc-vs-mfd">boat PC or multifunction display</a>.</p></details>
     <details><summary>What if the PC goes down?</summary><p>Your existing displays, breakers and helm controls keep working. MFD Alternative adds to your systems; it doesn't remove your factory controls.</p></details>
     <details><summary>Can I install it myself?</summary><p>Yes. The ready-to-install box is set up for your equipment before it ships, so you or your electrician can connect it with the instructions and our phone support. We can also install it for you.</p></details>
     <details><summary>Do you install outside San Diego?</summary><p>Installs are based in San Diego, and other locations are by arrangement. The ready-to-install box ships within 72 hours. MFD Alternative is not on sale in Europe yet.</p></details>
@@ -233,7 +234,7 @@
         <div><label for="en">Engines</label><input id="en" name="engines" placeholder="e.g. twin Cat C12"></div>
       </div>
       <div class="row">
-        <div><label for="o">Interested in</label><select id="o" name="option"><option>Not sure yet</option><option>Ready-to-install box</option><option>Installed on my boat</option></select></div>
+        <div><label for="o">Interested in</label><select id="o" name="option"><option>Not sure yet</option><option>Ready-to-install box</option><option>Installed on my boat</option><option>Replacing an obsolete display</option></select></div>
         <div><label for="l">Boat location</label><input id="l" name="location" placeholder="e.g. San Diego"></div>
       </div>
       <div><label for="m">What do you want on the screen?</label><textarea id="m" name="message"></textarea></div>
@@ -254,7 +255,7 @@
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
-document.querySelectorAll('[data-opt]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('o');if(s)s.value=a.dataset.opt}));
+document.querySelectorAll('[data-opt]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('o');if(s){s.value=a.dataset.opt;s.dispatchEvent(new Event('change',{bubbles:true}))}}));
 // Real screen: zoom to one part at a time. Boxes are x, y, width, height in the 2000 x 942 screenshot.
 (()=>{
   const t=document.getElementById('tour');if(!t)return;
@@ -281,7 +282,7 @@ document.querySelectorAll('[data-opt]').forEach(a=>a.addEventListener('click',()
   addEventListener('resize',draw);
 })();
 </script>
-<script src="/form.js?v=1" defer></script>
-<script src="/anim.js?v=2" defer></script>
+<script src="/form.js?v=2" defer></script>
+<script src="/anim.js?v=3" defer></script>
 </body>
 </html>
