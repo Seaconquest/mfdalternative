@@ -452,3 +452,15 @@ ol.steps-list li{margin-bottom:8px}
 @media (max-width:719px){.section{padding:48px 0}.ftr .fnav a{padding:6px 0}}
 @media (max-width:1119px){.hdr .mnav-links{align-items:stretch;gap:0;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}}
 @media (min-width:980px){.hero-band{min-height:min(760px,calc(100vh - 106px))}}
+
+/* Bigger tap targets, and the setup summary's Remove button */
+details:not(.mnav){padding:0 18px}
+details:not(.mnav) summary{padding:14px 0}
+details:not(.mnav)>:last-child{margin-bottom:16px}
+details:not(.mnav) summary+p{margin-top:0}
+.ftr .wrap>div a{display:inline-block;padding:4px 0}
+.ftr .fnav a{padding:6px 0}
+.setup-sum button{min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--cyan);font:inherit;text-decoration:underline;cursor:pointer}
+.setup-sum button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* One column: the drawing must not follow the page, or it covers the add-on buttons and the total */
+@media(max-width:860px){.bld-viz{position:static}}
