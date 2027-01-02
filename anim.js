@@ -145,7 +145,7 @@
 
   /* ---------- REPLACE: before / after slider (drag it) ---------- */
   function swap(el) {
-    el.innerHTML = `<div class="ba"><img src="/img/mfd-display-real.webp" alt="MFD Alternative screen with engine dial, buttons and checklist (sample data)"><div class="ba-b"><img src="/img/before-original-cat-display.webp" alt="Small factory Caterpillar engine display"></div><span class="ba-l">Factory display</span><span class="ba-r">MFD Alternative, sample data</span><div class="ba-h"><i></i></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the factory display and MFD Alternative"></div>`;
+    el.innerHTML = `<div class="ba"><img src="/img/mfd-display-real.webp" alt="MFD Alternative screen with engine dial, buttons and checklist (sample data)"><div class="ba-b"><img src="/img/before-original-cat-display.webp" alt="Small factory Caterpillar engine display"></div><span class="ba-l">Factory display</span><span class="ba-r">MFD Alternative, sample data</span><div class="ba-h"><i></i></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the factory display and MFD Alternative"></div><p class="muted" style="font-size:14px;margin:0;padding:10px 14px">Two screens compared. We have not tested MFD Alternative as a replacement for a factory engine display.</p>`;
     const b = q(el, '.ba-b'), h = q(el, '.ba-h'), r = q(el, 'input');
     let user = false;
     const set = v => { b.style.clipPath = `inset(0 ${100 - v}% 0 0)`; h.style.left = v + '%'; };
