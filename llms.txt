@@ -1,0 +1,19 @@
+# MFD Alternative
+
+> A pre-configured helm computer for yachts. It shows engine, autopilot, radar, sonar and Victron battery data on the boat's screens and is designed to run beside TimeZero Professional. The ready-to-install box is $6,490. Screens, the TimeZero license and installation are extra.
+
+Built and installed by Coast to Coast Marine Service, 1257 Rosecrans St, San Diego, CA 92106. Phone (619) 678-2628. Not on sale in Europe yet. It has not been tested as a replacement for discontinued engine displays. MFD Alternative is not made, endorsed or supported by Furuno.
+
+## Product
+- [How it works](https://mfdalternative.com/how-it-works): the computer, its ports and how it connects
+- [Options and pricing](https://mfdalternative.com/options-and-pricing): what the box and the full install include
+- [Engine monitoring](https://mfdalternative.com/engine-monitoring): what it shows and what your boat needs
+- [TimeZero Professional](https://mfdalternative.com/timezero-professional): how the two work together
+- [FAQ](https://mfdalternative.com/faq)
+
+## Guides
+- [Engine data to NMEA 2000](https://mfdalternative.com/engine-data-to-nmea-2000): gateways for J1939, J1708 and analog engines
+- [Marine PC buying guide](https://mfdalternative.com/marine-pc-guide): what a helm computer needs
+- [Boat PC or MFD](https://mfdalternative.com/pc-vs-mfd): how to choose
+- [Victron on NMEA 2000](https://mfdalternative.com/victron-power-monitoring): three ways to see Cerbo GX data at the helm
+- [Discontinued engine displays](https://mfdalternative.com/discontinued-engine-displays): Caterpillar, Cummins, MTU and FloScan
