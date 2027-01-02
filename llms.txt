@@ -18,3 +18,6 @@ Built and installed by Coast to Coast Marine Service, 1257 Rosecrans St, San Die
 - [Boat PC or MFD](https://mfdalternative.com/pc-vs-mfd): how to choose
 - [Victron on NMEA 2000](https://mfdalternative.com/victron-power-monitoring): three ways to see Cerbo GX data at the helm
 - [Discontinued engine displays](https://mfdalternative.com/discontinued-engine-displays): Caterpillar, Cummins, MTU and FloScan
+- [Cat marine power display options](https://mfdalternative.com/cat-marine-power-display): repair, used units, newer Cat displays and gateways, with prices
+- [Helm display guide](https://mfdalternative.com/helm-display-guide): chartplotters, marine monitors and glass helms
+- [Autopilot control](https://mfdalternative.com/autopilot-control): which autopilots accept commands from a computer
