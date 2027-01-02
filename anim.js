@@ -19,7 +19,7 @@
       <text x="${x}" y="205" text-anchor="middle" fill="${C.ink}" font-size="30" font-weight="800" id="${id}v"></text>
       <text x="${x}" y="226" text-anchor="middle" fill="${C.mute}" font-size="13" letter-spacing="1">${lab} RPM</text>`;
     const tile = (x, id, lab) => `<rect id="${id}r" x="${x}" y="252" width="140" height="52" rx="10" fill="${C.bg2}"/>
-      <text x="${x + 12}" y="272" fill="${C.mute}" font-size="12">${lab}</text><text id="${id}" x="${x + 12}" y="295" fill="${C.ink}" font-size="19" font-weight="700"></text>`;
+      <text id="${id}l" x="${x + 12}" y="272" fill="${C.mute}" font-size="12">${lab}</text><text id="${id}" x="${x + 12}" y="295" fill="${C.ink}" font-size="19" font-weight="700"></text>`;
     el.innerHTML = frame(480, 320, g(130, 'p', 'PORT') + g(350, 's', 'STBD') +
       tile(20, 'cool', 'Coolant') + tile(170, 'oil', 'Stbd oil pressure') + tile(320, 'fuel', 'Fuel rate') +
       `<g id="al" opacity="0"><rect x="90" y="18" width="300" height="38" rx="19" fill="${C.rd}"/><text x="240" y="43" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">⚠ STBD OIL PRESSURE LOW</text></g>
@@ -38,6 +38,7 @@
       q(s, '#oil').textContent = oil.toFixed(0) + ' psi';
       q(s, '#oil').setAttribute('fill', low ? '#fff' : C.ink);
       q(s, '#oilr').setAttribute('fill', low ? C.rd : C.bg2);
+      q(s, '#oill').setAttribute('fill', low ? '#fff' : C.mute);
       q(s, '#fuel').textContent = (18.4 + .3 * Math.sin(t * .7)).toFixed(1) + ' gph';
       q(s, '#al').setAttribute('opacity', low ? (Math.sin(t * 8) > -0.3 ? 1 : .35) : 0);
       q(s, '#lg').setAttribute('opacity', k >= 9.2 && k < 11.2 ? 1 : 0);
@@ -144,7 +145,7 @@
 
   /* ---------- REPLACE: before / after slider (drag it) ---------- */
   function swap(el) {
-    el.innerHTML = `<div class="ba"><img src="/img/mfd-display-real.jpg" alt="After: MFD Alternative screen with engine dial, buttons and checklist (sample data)"><div class="ba-b"><img src="/img/before-original-cat-display.jpg" alt="Before: the original small Caterpillar engine display"></div><span class="ba-l">BEFORE</span><span class="ba-r">AFTER</span><div class="ba-h"><i></i></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>`;
+    el.innerHTML = `<div class="ba"><img src="/img/mfd-display-real.webp" alt="MFD Alternative screen with engine dial, buttons and checklist (sample data)"><div class="ba-b"><img src="/img/before-original-cat-display.webp" alt="Small factory Caterpillar engine display"></div><span class="ba-l">Factory display</span><span class="ba-r">MFD Alternative, sample data</span><div class="ba-h"><i></i></div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the factory display and MFD Alternative"></div>`;
     const b = q(el, '.ba-b'), h = q(el, '.ba-h'), r = q(el, 'input');
     let user = false;
     const set = v => { b.style.clipPath = `inset(0 ${100 - v}% 0 0)`; h.style.left = v + '%'; };
